@@ -171,7 +171,7 @@ export class UserToSeatsResolver {
 
     if (currentUserhasUserToSeat) {
       // 如果选座记录存在，移除已有的记录
-      currentUserhasUserToSeat.deleteOne();
+      await currentUserhasUserToSeat.deleteOne();
 
       pubSub.publish('userToSeatDeleted', {
         userToSeatDeleted: currentUserhasUserToSeat,

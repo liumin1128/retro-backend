@@ -12,6 +12,7 @@ import { RetroMessagesModule } from '@/service/retros/messages/module';
 import { SeatsModule } from '@/service/seats/seats.module';
 import { UserToSeatsModule } from '@/service/usertoseats/usertoseats.module';
 import { SchedulesModule } from '@/service/schedule/schedules.module';
+import { ScheduleAiModule } from '@/service/schedule-ai/schedule-ai.module';
 
 export default [
   CommonModule,
@@ -28,4 +29,5 @@ export default [
   SeatsModule,
   UserToSeatsModule,
   SchedulesModule,
+  ScheduleAiModule,
 ];
