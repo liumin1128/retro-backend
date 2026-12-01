@@ -49,7 +49,7 @@ class ChatMessageDto {
 
   @IsOptional()
   @IsArray()
-  @ArrayMaxSize(24)
+  @ArrayMaxSize(256)
   @ValidateNested({ each: true })
   @Type(() => ToolCallDto)
   tool_calls?: ToolCallDto[];
@@ -69,7 +69,7 @@ export class ScheduleAiRequestDto {
 
   @IsArray()
   @ArrayMinSize(1)
-  @ArrayMaxSize(120)
+  @ArrayMaxSize(512)
   @ValidateNested({ each: true })
   @Type(() => ChatMessageDto)
   messages: ChatMessageDto[];

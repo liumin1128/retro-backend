@@ -1,5 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import type { Request } from 'express';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { AppModule } from './app.module';
@@ -17,7 +19,7 @@ const corsOptionsDelegate = function (req, callback) {
 };
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   app.use(
     helmet({
       contentSecurityPolicy: {
@@ -44,6 +46,15 @@ async function bootstrap() {
       max: 1000, // limit each IP to 100 requests per windowMs
     }),
   );
+
+  app.useBodyParser('json', {
+    limit: '1mb',
+    type: (request: Request) =>
+      request.method === 'POST' &&
+      request.path === '/schedule-ai/chat' &&
+      !!request.is('application/json'),
+  });
+  app.useBodyParser('json');
 
   app.useGlobalPipes(new ValidationPipe());
 
